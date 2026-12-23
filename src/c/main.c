@@ -1,5 +1,6 @@
 #include <pebble.h>
 #include "sprites.h"
+#include "glance.h"
 
 // ---------------------------------------------------------------------------
 // PebbleDiver — one-button dive game for Pebble Time 2 (emery)
@@ -1582,6 +1583,19 @@ static void init(void) {
   window_stack_push(s_window, true);
 }
 
+// The line under the name in the app menu.
+static void glance_update(void) {
+  char b[40] = "";
+  if (s_best_m > 0) {                            // "Best: 120 m  ·  Pearls: 40": only the first half
+    char line[64];
+    snprintf(line, sizeof(line), S(S_STATS), (long)s_best_m, (long)s_pearls);
+    char *dot = strstr(line, "  \u00b7");
+    if (dot) *dot = 0;
+    snprintf(b, sizeof(b), "%.38s", line);
+  }
+  glance_set(b);
+}
+
 static void deinit(void) {
   backlight_stop_timer();
   light_enable(false);
@@ -1589,6 +1603,7 @@ static void deinit(void) {
   touch_service_unsubscribe();
   app_focus_service_unsubscribe();
   save_progress();
+  glance_update();
   window_destroy(s_window);
 }
 

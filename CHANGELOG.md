@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+
+- Your deepest dive is shown under the name in the app menu.
+
 ## 1.3.0
 
 - **Sega-style pixel art.** The diver is a pixel sprite now: a brass helmet with

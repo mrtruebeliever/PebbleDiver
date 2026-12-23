@@ -38,6 +38,7 @@ FEATURES
 • Available in English, Nederlands, Français, Deutsch and Español, following
   your watch's system language automatically.
 • Your pearls and upgrades are saved on the watch itself.
+• Your deepest dive is shown under the name in the app menu.
 
 **Category:** Games
 **Icons:** store/icon-80.png, store/icon-144.png
