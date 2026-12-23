@@ -1123,8 +1123,8 @@ static void draw_gameover(GContext *ctx, GRect b) {
 
   // Hints appear once the brief input lock has expired
   if (!s_go_lock) {
-    draw_center_text(ctx, S(S_HINT_RETRY), s_f18b, b.size.h - 52, 24, b, GColorWhite);
-    draw_center_text(ctx, S(S_HINT_SHOP), s_f18b, b.size.h - 30, 24, b, GColorLightGray);
+    draw_center_text(ctx, S(S_HINT_RETRY), s_f18b, b.size.h - PBL_IF_ROUND_ELSE(66, 52), 24, b, GColorWhite);
+    draw_center_text(ctx, S(S_HINT_SHOP), s_f18b, b.size.h - PBL_IF_ROUND_ELSE(44, 30), 24, b, GColorLightGray);
   }
 }
 
@@ -1212,7 +1212,7 @@ static void draw_victory(GContext *ctx, GRect b) {
   draw_center_text(ctx, buf, s_f24b, 144, 30, b, GColorWhite);
 
   if (!s_go_lock) {
-    draw_center_text(ctx, S(S_HINT_RETRY), s_f18b, b.size.h - 30, 24, b, GColorWhite);
+    draw_center_text(ctx, S(S_HINT_RETRY), s_f18b, b.size.h - PBL_IF_ROUND_ELSE(44, 30), 24, b, GColorWhite);
   }
 }
 
@@ -1611,6 +1611,7 @@ static void deinit(void) {
   stop_timer();
   touch_service_unsubscribe();
   app_focus_service_unsubscribe();
+  if (s_state == ST_PLAYING || s_state == ST_PAUSED) finish_run();   // what was found counts
   save_progress();
   glance_update();
   window_destroy(s_window);

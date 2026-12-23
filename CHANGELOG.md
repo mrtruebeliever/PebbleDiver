@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.2
+
+- Leaving the app during a dive keeps the pearls and the depth of that dive.
+- The hints at the bottom sit higher on the Pebble Round 2.
+
 ## 1.4.1
 
 - The sounds no longer click: the game now makes them itself instead of leaving the notes to the watch.
