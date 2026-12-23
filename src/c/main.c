@@ -1,6 +1,7 @@
 #include <pebble.h>
 #include "sprites.h"
 #include "glance.h"
+#include "player.h"
 
 // ---------------------------------------------------------------------------
 // PebbleDiver — one-button dive game for Pebble Time 2 (emery)
@@ -306,7 +307,7 @@ static void vibe_double(void) { if (s_vibration_on) vibes_double_pulse(); }
 // water, so the sounds are too: soft sine and triangle voices, a real bubble and
 // a dull knock instead of chiptune square waves. The bubble and the knock are
 // samples synthesised by tools/gen_sfx.py (resources/sfx/); the rest are notes.
-// Several effects stack voices with speaker_play_tracks() -- a pearl's "ting"
+// Several effects stack voices with player.c -- a pearl's "ting"
 // is a note plus a quieter fifth above it, which a single waveform can't do.
 // MIDI notes: 60 = C4. Velocity 0 = the call's volume; a nonzero velocity per
 // note is how the effects shape their own fade.
@@ -383,9 +384,9 @@ static uint8_t sv(uint8_t base) { return (uint16_t)base * SND_VOL[s_sound_vol & 
 // over the in-game Sound level.
 static bool sfx_enabled(void) { return s_sound_vol && !quiet_time_is_active() && !speaker_is_muted(); }
 
-static void sfx_play(const SpeakerNote *n, uint32_t c) { if (sfx_enabled()) speaker_play_notes(n, c, sv(SFX_VOL)); }
+static void sfx_play(const SpeakerNote *n, uint32_t c) { if (sfx_enabled()) player_notes(n, c, sv(SFX_VOL), sv(SFX_VOL), 2); }
 static void sfx_tracks(const SpeakerTrack *t, uint32_t c) {
-  if (sfx_enabled()) speaker_play_tracks(t, c, sv(SFX_VOL));
+  if (sfx_enabled()) player_play(t, c, sv(SFX_VOL), sv(SFX_VOL), 2);
 }
 
 // A sample whose resource failed to load plays as nothing rather than garbage.
@@ -1315,6 +1316,13 @@ static void layer_update(Layer *layer, GContext *ctx) {
   }
 }
 
+// Drawing takes long: the sound must not run dry meanwhile.
+static void layer_paint(Layer *layer, GContext *ctx) {
+  player_poll();
+  layer_update(layer, ctx);
+  player_poll();
+}
+
 // ---------------------------------------------------------------------------
 // Input
 // ---------------------------------------------------------------------------
@@ -1548,7 +1556,7 @@ static void focus_handler(bool in_focus) {
 static void window_load(Window *window) {
   Layer *root = window_get_root_layer(window);
   s_layer = layer_create(layer_get_bounds(root));
-  layer_set_update_proc(s_layer, layer_update);
+  layer_set_update_proc(s_layer, layer_paint);
   layer_add_child(root, s_layer);
 }
 
@@ -1597,6 +1605,7 @@ static void glance_update(void) {
 }
 
 static void deinit(void) {
+  player_end();
   backlight_stop_timer();
   light_enable(false);
   stop_timer();
