@@ -43,4 +43,4 @@ FEATURES
 **Category:** Games
 **Icons:** store/icon-80.png, store/icon-144.png
 **Screenshots:** store/screenshots/ (Round 2: store/screenshots/gabbro/)
-**Demo:** store/pebblediver-demo.gif
+**Demo:** store/emery_pebblediver-demo.gif
