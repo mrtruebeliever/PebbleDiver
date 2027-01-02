@@ -11,6 +11,10 @@
     "uuid": "6f42a72c-e39f-4662-a76b-4e2b60816486",
     "sdkVersion": "3",
     "enableMultiJS": false,
+    "images": {
+      "screenshot": "https://raw.githubusercontent.com/mrtruebeliever/PebbleDiver/main/store/screenshots/emery_01-title.png",
+      "list": "https://raw.githubusercontent.com/mrtruebeliever/PebbleDiver/main/store/icon-144.png"
+    },
     "targetPlatforms": [
       "emery",
       "gabbro"
